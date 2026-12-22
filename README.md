@@ -1,4 +1,18 @@
-﻿# CHANGYOUNG JO | Engineering x AI
+<!-- ZETA_DEPLOYMENT_START -->
+
+## Live Demo & GitHub Repository
+
+| Item | Link |
+|---|---|
+| Live Website | [Open Portfolio](https://cody26jade.github.io/M_1-1/) |
+| GitHub Repository | [View Source Code](https://github.com/cody26jade/M_1-1) |
+| Mission | Codyssey AI All-in-One M_1-1 |
+| Deployment | GitHub Pages |
+| Date | 2026-12-22 |
+
+<!-- ZETA_DEPLOYMENT_END -->
+
+# CHANGYOUNG JO | Engineering x AI
 
 ## 프로젝트 개요
 
