@@ -1,0 +1,1289 @@
+/* ==================================================
+   CHANGYOUNG JO | ENGINEERING & AI
+   M_1-1 Professional Portfolio
+   STEP 06 - CSS Design System
+   ================================================== */
+
+
+/* 01. 공통 색상 변수 */
+
+:root {
+    --bg-primary: #0B1120;
+    --bg-secondary: #111C30;
+    --bg-card: #162238;
+
+    --accent-primary: #2DD4BF;
+    --accent-secondary: #38BDF8;
+
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+
+    --border-color: #263449;
+
+    --radius: 14px;
+    --transition: 0.25s ease;
+}
+
+
+/* 02. 기본 설정 */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Pretendard", "Malgun Gothic",
+                 "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+a {
+    color: var(--accent-primary);
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 4px;
+}
+
+
+/* 03. 상단 메뉴 */
+
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 30px;
+}
+
+.logo {
+    color: var(--text-primary);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+#nav-menu {
+    list-style: none;
+    margin-top: 12px;
+}
+
+#nav-menu li {
+    display: inline-block;
+    margin-right: 22px;
+}
+
+#nav-menu a {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+#nav-menu a:hover {
+    color: var(--accent-primary);
+}
+
+#menu-toggle,
+#theme-toggle {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 14px;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+#theme-toggle {
+    margin-top: 12px;
+}
+
+
+/* 04. 대표 소개 영역 */
+
+.hero-section {
+    max-width: 1200px;
+    min-height: 580px;
+    margin: 0 auto;
+    padding: 90px 30px;
+
+    background: radial-gradient(
+        ellipse at top right,
+        rgba(45, 212, 191, 0.08),
+        transparent 60%
+    );
+}
+
+.eyebrow {
+    color: var(--accent-primary);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+}
+
+.hero-section h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    line-height: 1.4;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+#typing-text {
+    color: var(--accent-primary);
+    font-size: clamp(24px, 4vw, 38px);
+    margin-bottom: 18px;
+}
+
+.hero-subtitle {
+    color: var(--accent-secondary);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    color: var(--text-secondary);
+    max-width: 720px;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+
+/* 05. 프로필 영역 */
+
+.hero-profile {
+    margin-top: 45px;
+    text-align: center;
+    max-width: 230px;
+}
+
+.profile-placeholder {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 18px;
+
+    border: 3px solid var(--accent-primary);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        var(--bg-card),
+        var(--bg-primary)
+    );
+
+    color: var(--accent-primary);
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 174px;
+    text-align: center;
+
+    box-shadow: 0 0 35px rgba(45, 212, 191, 0.15);
+}
+
+.hero-profile p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+
+/* 06. 버튼 */
+
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    margin: 5px 10px 5px 0;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #5EEAD4;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-card);
+}
+
+
+/* 07. 공통 콘텐츠 영역 */
+
+.content-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 75px 30px;
+    border-top: 1px solid var(--border-color);
+}
+
+.section-label {
+    color: var(--accent-primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+}
+
+.content-section h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.content-section > p:not(.section-label) {
+    color: var(--text-secondary);
+    margin-bottom: 18px;
+}
+
+
+/* 08. 카드 공통 디자인 */
+
+.info-card,
+.research-card,
+.skill-card,
+.project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+
+    padding: 28px;
+    margin-top: 20px;
+
+    transition: var(--transition);
+}
+
+.info-card:hover,
+.research-card:hover,
+.skill-card:hover,
+.project-card:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.info-card h3,
+.research-card h3,
+.skill-card h3,
+.project-card h3 {
+    color: var(--text-primary);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.info-card p,
+.research-card p,
+.project-card p {
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.card-number {
+    display: inline-block;
+    color: var(--accent-primary);
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+
+/* 09. 전문 기술 태그 */
+
+.skill-tags {
+    list-style: none;
+}
+
+.skill-tags li {
+    display: inline-block;
+
+    background: rgba(45, 212, 191, 0.08);
+    color: var(--accent-primary);
+
+    border: 1px solid rgba(45, 212, 191, 0.25);
+    border-radius: 6px;
+
+    padding: 5px 12px;
+    margin: 5px 5px 5px 0;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* 10. 프로젝트 */
+
+.project-category {
+    display: inline-block;
+
+    color: var(--accent-secondary);
+    background: rgba(56, 189, 248, 0.08);
+
+    border-radius: 5px;
+    padding: 4px 10px;
+    margin-bottom: 15px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.github-section {
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-color);
+}
+
+#project-status {
+    color: var(--text-secondary);
+    padding: 15px 0;
+}
+
+
+/* 11. 문의하기 */
+
+#contact-form {
+    max-width: 700px;
+    margin-top: 30px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    display: block;
+    width: 100%;
+
+    background: var(--bg-card);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 13px 16px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--accent-primary);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+#form-status {
+    color: var(--accent-primary);
+    margin-bottom: 15px;
+}
+
+
+/* 12. 하단 정보 */
+
+footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+
+    padding: 40px 20px;
+    text-align: center;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+
+/* 13. 상단 이동 버튼 - JS 구현 전 숨김 */
+
+#scroll-top {
+    display: none;
+
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 700;
+}
+
+
+/* 14. 모션 감소 접근성 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* ===== ZETA STEP 07-2 FLEXBOX START ===== */
+
+/* 01. Navigation layout */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* 02. Hero action buttons */
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* 03. Skill tags */
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 04. Profile alignment */
+
+.profile-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 05. Project card layout */
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ===== ZETA STEP 07-2 FLEXBOX END ===== */
+
+
+/* ===== ZETA STEP 07-3 GRID START ===== */
+
+/* 01. Hero layout */
+
+.hero-section {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+.hero-profile {
+    width: 100%;
+    max-width: 320px;
+    margin: 0;
+    justify-self: center;
+}
+
+.profile-placeholder {
+    width: 240px;
+    height: 240px;
+    max-width: 100%;
+    font-size: 72px;
+    line-height: normal;
+}
+
+/* 02. About layout */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* 03. Research layout */
+
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* 04. Skills layout */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* 05. Project layout */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* 06. Grid item spacing */
+
+.about-grid > *,
+.research-grid > *,
+.skills-grid > *,
+.project-grid > * {
+    min-width: 0;
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+/* 07. Temporary narrow-screen protection */
+
+@media (max-width: 900px) {
+
+    .hero-section {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid,
+    .research-grid,
+    .skills-grid,
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .about-grid,
+    .research-grid,
+    .skills-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ===== ZETA STEP 07-3 GRID END ===== */
+
+
+/* ===== ZETA STEP 08-2 RESPONSIVE START ===== */
+
+/* 01. Fluid typography */
+
+.hero-content h1 {
+    font-size: clamp(28px, 4.5vw, 56px);
+    overflow-wrap: anywhere;
+}
+
+.hero-content h2 {
+    font-size: clamp(22px, 3vw, 36px);
+}
+
+.content-section h2 {
+    font-size: clamp(24px, 3vw, 36px);
+}
+
+/* 02. Responsive media */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.profile-placeholder {
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+/* 03. Content overflow protection */
+
+.hero-content,
+.hero-profile,
+.info-card,
+.research-card,
+.skill-card,
+.project-card,
+.form-group {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.form-group input,
+.form-group textarea {
+    max-width: 100%;
+}
+
+/* 04. Tablet layout */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 16px 24px;
+        gap: 16px;
+    }
+
+    .navbar ul {
+        gap: 16px;
+    }
+
+    .hero-section {
+        grid-template-columns: 1fr;
+        padding: 60px 24px;
+        gap: 36px;
+    }
+
+    .hero-profile {
+        justify-self: center;
+    }
+
+    .profile-placeholder {
+        width: 200px;
+        font-size: 60px;
+    }
+
+    .content-section {
+        padding: 55px 24px;
+    }
+
+    .about-grid,
+    .research-grid,
+    .skills-grid,
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+}
+
+/* 05. Mobile layout */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 14px 16px;
+        gap: 12px;
+    }
+
+    .navbar #nav-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .navbar #nav-menu a {
+        display: block;
+        padding: 10px 12px;
+    }
+
+    .hero-section {
+        grid-template-columns: 1fr;
+        padding: 45px 16px;
+        gap: 28px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(28px, 7vw, 38px);
+        line-height: 1.4;
+    }
+
+    .hero-content h2 {
+        font-size: clamp(22px, 5vw, 28px);
+    }
+
+    .hero-description {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        margin: 0;
+        text-align: center;
+    }
+
+    .hero-profile {
+        width: 100%;
+        max-width: 240px;
+    }
+
+    .profile-placeholder {
+        width: 160px;
+        font-size: 48px;
+    }
+
+    .content-section {
+        padding: 45px 16px;
+    }
+
+    .about-grid,
+    .research-grid,
+    .skills-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .info-card,
+    .research-card,
+    .skill-card,
+    .project-card {
+        padding: 20px;
+    }
+
+    .skill-tags {
+        gap: 8px;
+    }
+
+}
+
+/* ===== ZETA STEP 08-2 RESPONSIVE END ===== */
+
+
+/* ===== ZETA STEP 09-2 MENU START ===== */
+
+#menu-toggle {
+    display: none;
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .navbar .logo {
+        min-width: 0;
+        flex: 1 1 0;
+        overflow-wrap: anywhere;
+    }
+
+    .navbar #nav-menu {
+        order: 3;
+        flex-basis: 100%;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .navbar #theme-toggle {
+        order: 4;
+    }
+
+    .js-enabled .navbar #menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        order: 2;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .js-enabled .navbar #nav-menu {
+        display: none;
+    }
+
+    .js-enabled .navbar #nav-menu.is-open {
+        display: flex;
+    }
+
+}
+
+/* ===== ZETA STEP 09-2 MENU END ===== */
+
+
+/* ===== ZETA STEP 09-3 THEME START ===== */
+
+:root {
+    color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+
+    color-scheme: light;
+
+    --bg-primary: #F8FAFC;
+    --bg-secondary: #E2E8F0;
+    --bg-card: #FFFFFF;
+
+    --accent-primary: #0F766E;
+    --accent-secondary: #0369A1;
+
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+
+    --border-color: #CBD5E1;
+
+}
+
+[data-theme="light"] .hero-section {
+
+    background: linear-gradient(
+        135deg,
+        #F8FAFC,
+        #E0F2FE
+    );
+
+}
+
+[data-theme="light"] .profile-placeholder {
+
+    background: linear-gradient(
+        135deg,
+        #FFFFFF,
+        #CCFBF1
+    );
+
+    color: var(--accent-primary);
+
+}
+
+[data-theme="light"] .btn-primary {
+
+    background: var(--accent-primary);
+    color: #FFFFFF;
+
+}
+
+[data-theme="light"] .btn-secondary {
+
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+
+}
+
+[data-theme="light"] #scroll-top {
+
+    background: var(--accent-primary);
+    color: #FFFFFF;
+
+}
+
+#theme-toggle {
+
+    cursor: pointer;
+    min-height: 44px;
+
+}
+
+#theme-toggle:focus-visible,
+#menu-toggle:focus-visible {
+
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 4px;
+
+}
+
+body,
+header,
+footer,
+.info-card,
+.research-card,
+.skill-card,
+.project-card,
+.profile-placeholder,
+#theme-toggle {
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body,
+    header,
+    footer,
+    .info-card,
+    .research-card,
+    .skill-card,
+    .project-card,
+    .profile-placeholder,
+    #theme-toggle {
+
+        transition: none;
+
+    }
+
+}
+
+/* ===== ZETA STEP 09-3 THEME END ===== */
+
+
+/* ===== ZETA STEP 09-5 SCROLL START ===== */
+
+#scroll-top {
+
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+
+    display: block;
+
+    padding: 12px 18px;
+
+    background: var(--accent-primary);
+    color: #0B1120;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(12px);
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+
+    z-index: 1000;
+
+}
+
+#scroll-top.is-visible {
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+
+}
+
+#scroll-top:hover {
+
+    transform: translateY(-3px);
+
+}
+
+#scroll-top:focus-visible {
+
+    outline: 3px solid var(--accent-secondary);
+    outline-offset: 4px;
+
+}
+
+@media (max-width: 600px) {
+
+    #scroll-top {
+
+        right: 16px;
+        bottom: 16px;
+
+        padding: 10px 14px;
+        min-width: 44px;
+        min-height: 44px;
+
+        font-size: 13px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #scroll-top {
+
+        transition: none;
+        transform: none;
+
+    }
+
+    #scroll-top:hover {
+
+        transform: none;
+
+    }
+
+}
+
+/* ===== ZETA STEP 09-5 SCROLL END ===== */
+
+/* ZETA PUBLIC CAREER START */
+.career-section .career-intro {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 700;
+    color: var(--text-primary, #18253a);
+}
+.career-section h3 {
+    margin: 2rem 0 1rem;
+    color: var(--text-primary, #18253a);
+}
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 1rem;
+}
+.career-entry,
+.career-publications li {
+    background: var(--bg-card, #f3f6fa);
+    color: var(--text-primary, #18253a);
+    border: 1px solid var(--border-color, #94a3b84d);
+    border-radius: 12px;
+    padding: 1.25rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.career-section h4 {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin: .35rem 0 .5rem;
+}
+.career-section p {
+    line-height: 1.7;
+}
+.career-section .career-meta {
+    color: var(--text-secondary, #475569);
+    font-size: .9rem;
+    margin: 0 0 .4rem;
+}
+.career-publications {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.career-publications li + li {
+    margin-top: .75rem;
+}
+@media (min-width: 768px) {
+    .career-entry, .career-publications li {
+        padding: 1.5rem;
+    }
+}
+@media (min-width: 1024px) {
+    .career-grid {
+        gap: 1.5rem;
+    }
+}
+/* ZETA PUBLIC CAREER END */
+
+
+/* ===== ZETA STEP 11-5D MOBILE HEADER START ===== */
+
+/*
+ * Mobile header quality improvement
+ * Scope: viewport width <= 600px
+ * Preserve desktop layout and accessible button names.
+ */
+
+@media (max-width: 600px) {
+
+    html {
+        scroll-padding-top: 90px;
+    }
+
+    .navbar {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        gap: 8px;
+    }
+
+    .navbar .logo {
+        order: 1;
+        flex: 1 1 0;
+        min-width: 0;
+        font-size: 16px;
+        letter-spacing: 0.5px;
+        line-height: 1.4;
+        white-space: normal;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    .js-enabled .navbar #menu-toggle {
+        order: 2;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navbar #theme-toggle {
+        order: 3;
+        position: relative;
+        display: inline-flex;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        font-size: 0;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .navbar #theme-toggle::before {
+        content: "\2600";
+        font-size: 23px;
+        line-height: 1;
+    }
+
+    :root[data-theme="light"] .navbar #theme-toggle::before {
+        content: "\263E";
+    }
+
+    .navbar #nav-menu {
+        order: 4;
+        flex: 0 0 100%;
+        width: 100%;
+        margin: 0;
+        gap: 4px;
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+    }
+
+    .navbar #nav-menu li {
+        display: block;
+        margin: 0;
+    }
+
+    .navbar #nav-menu a {
+        display: block;
+        min-height: 44px;
+        padding: 10px 12px;
+    }
+
+    .js-enabled .navbar #nav-menu {
+        display: none;
+    }
+
+    .js-enabled .navbar #nav-menu.is-open {
+        display: flex;
+    }
+
+}
+
+/* ===== ZETA STEP 11-5D MOBILE HEADER END ===== */
+
