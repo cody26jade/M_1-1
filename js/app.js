@@ -1,3 +1,18 @@
+// Event handling rationale:
+// addEventListener separates HTML structure from JS behavior.
+// Direct listeners are suitable for fixed buttons and navigation links.
+// Event delegation is useful for many dynamically created elements.
+// UI events update STATE and synchronize the corresponding DOM.
+
+// ZETA NEITO R03
+// Central UI state: theme and mobile navigation.
+const STATE = {
+    theme: "dark",
+    menuOpen: false,
+    githubStatus: "idle",
+    repositories: []
+};
+
 // ===== ZETA STEP 09-2 MENU START =====
 
 (() => {
@@ -14,6 +29,7 @@
     const mobileMedia = window.matchMedia("(max-width: 600px)");
 
     function setMenuState(isOpen) {
+    STATE.menuOpen = Boolean(isOpen);
 
         navMenu.classList.toggle("is-open", isOpen);
 
@@ -37,7 +53,7 @@
             return;
         }
 
-        const isOpen = navMenu.classList.contains("is-open");
+        const isOpen = STATE.menuOpen;
 
         setMenuState(!isOpen);
 
@@ -143,7 +159,10 @@
         const selected =
             theme === "light" ? "light" : "dark";
 
+        STATE.theme = selected;
         root.dataset.theme = selected;
+        root.classList.toggle("light-theme", selected === "light");
+        root.classList.toggle("dark-theme", selected === "dark");
 
         const isDark = selected === "dark";
 
@@ -185,7 +204,7 @@
     themeToggle.addEventListener("click", () => {
 
         const current =
-            root.dataset.theme || "dark";
+            STATE.theme;
 
         const next =
             current === "dark"
@@ -633,6 +652,9 @@
             return;
         }
 
+        STATE.githubStatus = "loading";
+        STATE.repositories = [];
+        status.dataset.state = STATE.githubStatus;
         status.setAttribute("role", "status");
 
         status.setAttribute("aria-live", "polite");
@@ -691,8 +713,11 @@
                 repo.owner.login.toLowerCase() ===
                     GITHUB_USER.toLowerCase() &&
                 ALLOWED_REPOS.includes(repo.name)
-
-            );
+            ).map(repo => ({
+                name: repo.name,
+                language: repo.language || "Not specified",
+                stargazers_count: Number(repo.stargazers_count) || 0
+            }));
 
             repositories.sort(
 
@@ -702,7 +727,11 @@
 
             );
 
-            if (repositories.length === 0) {
+            STATE.repositories = repositories;
+
+            if (STATE.repositories.length === 0) {
+                STATE.githubStatus = "empty";
+                status.dataset.state = STATE.githubStatus;
 
                 status.textContent =
                     "현재 표시할 공개 GitHub 프로젝트가 없습니다.";
@@ -714,7 +743,7 @@
             const fragment =
                 document.createDocumentFragment();
 
-            repositories.forEach(repo => {
+            STATE.repositories.forEach(repo => {
 
                 fragment.appendChild(
                     createRepositoryCard(repo)
@@ -723,11 +752,17 @@
             });
 
             container.appendChild(fragment);
+            STATE.githubStatus = "success";
+            status.dataset.state = STATE.githubStatus;
 
             status.textContent =
-                `GitHub 공개 프로젝트 ${repositories.length}개 연동 완료`;
+                `GitHub 공개 프로젝트 ${STATE.repositories.length}개 연동 완료`;
 
         } catch (error) {
+            STATE.repositories = [];
+            STATE.githubStatus =
+                error.name === "AbortError" ? "timeout" : "error";
+            status.dataset.state = STATE.githubStatus;
 
             container.replaceChildren();
 
